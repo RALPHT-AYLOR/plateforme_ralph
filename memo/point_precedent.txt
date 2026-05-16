@@ -1,0 +1,210 @@
+Demain on reprend exactement ici 🚀
+
+Projet actuel :
+
+* Création d’une plateforme web avec React + Vite
+* Le projet fonctionne déjà sur localhost
+* VS Code est installé et utilisé
+* Le serveur se lance avec :
+  npm run dev
+
+Ce qu’on a déjà appris :
+
+* Structure d’un projet React
+* Fichier principal : src/App.jsx
+* useState
+* Inputs
+* Boutons
+* onChange
+* onClick
+* Styles React
+* fetch()
+* API
+* JSON
+
+Objectif du projet :
+Créer une vraie plateforme de traduction FR → EN moderne puis la faire évoluer progressivement vers quelque chose de beaucoup plus ambitieux.
+
+État actuel du traducteur :
+
+* Le traducteur fonctionne avec une API
+* Il peut traduire du texte complet
+* Le code actuel utilise :
+  https://translate.googleapis.com/
+
+Ce qu’on fera demain :
+
+1. Nettoyer et améliorer l’interface
+2. Ajouter un vrai design moderne
+3. Ajouter :
+
+   * bouton copier
+   * bouton effacer
+   * inversion EN ↔ FR
+   * chargement “Traduction en cours…”
+4. Comprendre CHAQUE ligne du code
+5. Organiser le projet comme un vrai projet professionnel
+6. Commencer à séparer les composants React
+7. Préparer une future version mobile/web professionnelle
+
+À retenir :
+
+* Je veux apprendre en pratiquant
+* Je préfère construire progressivement
+* Je veux comprendre le code et pas juste copier
+* On commence simple puis on améliore étape par étape
+
+Commandes importantes :
+npm run dev
+CTRL + C → arrêter le serveur
+code . → ouvrir VS Code
+
+Fichier principal :
+src/App.jsx
+
+Objectif mindset :
+Construire un vrai projet qui peut évoluer vers une vraie plateforme rentable plus tard.
+-----------------------------------------------------------------------------------------------------------------
+import { useState } from "react";
+
+function App() {
+  const [texte, setTexte] = useState("");
+  const [traduction, setTraduction] = useState("");
+
+  const dictionnaire = {
+    bonjour: "hello",
+    merci: "thank you",
+    chat: "cat",
+    chien: "dog",
+    voiture: "car",
+    maison: "house",
+  };
+
+  function traduire() {
+    const mot = texte.toLowerCase();
+
+    if (dictionnaire[mot]) {
+      setTraduction(dictionnaire[mot]);
+    } else {
+      setTraduction("Mot non trouvé");
+    }
+  }
+
+  return (
+    <div style={styles.container}>
+      <h1>Traducteur FR → EN 🌍</h1>
+
+      <input
+        type="text"
+        placeholder="Entrez un mot en français"
+        value={texte}
+        onChange={(e) => setTexte(e.target.value)}
+        style={styles.input}
+      />
+
+      <button onClick={traduire} style={styles.button}>
+        Traduire
+      </button>
+
+      <h2>{traduction}</h2>
+    </div>
+  );
+}
+
+const styles = {
+  container: {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    marginTop: "100px",
+    fontFamily: "Arial",
+  },
+
+  input: {
+    padding: "10px",
+    width: "250px",
+    marginBottom: "20px",
+    fontSize: "16px",
+  },
+
+  button: {
+    padding: "10px 20px",
+    fontSize: "16px",
+    cursor: "pointer",
+  },
+};
+
+export default App;
+------------------------------------------------------------------------------------------------
+Demain avant même d’ajouter de nouvelles fonctionnalités, on va décortiquer le code ligne par ligne 😄
+
+Plan détaillé pour demain :
+
+1. Comprendre React réellement
+
+* C’est quoi un composant
+* Pourquoi App() est une fonction
+* Pourquoi on utilise return()
+* Comment React affiche le HTML
+
+2. Comprendre le JSX
+
+* Pourquoi on écrit du “HTML dans JavaScript”
+* Différence entre HTML normal et JSX
+* Pourquoi className existe
+* Pourquoi on ferme les balises
+
+3. Comprendre useState
+
+* Pourquoi les variables normales ne suffisent pas
+* Comment React mémorise les données
+* Comment setTexte() met à jour l’écran
+* Ce qu’est un re-render
+
+4. Comprendre les événements
+
+* onClick
+* onChange
+* Les fonctions fléchées
+* e.target.value
+
+5. Comprendre la traduction
+
+* Ce qu’est fetch()
+* Ce qu’est une API
+* Comment internet répond en JSON
+* Pourquoi await est utilisé
+* Comment récupérer la traduction
+
+6. Comprendre le style
+
+* Pourquoi les styles sont des objets JavaScript
+* display flex
+* flexDirection
+* alignItems
+* padding
+* margin
+* fontSize
+
+7. Comprendre la structure du projet
+
+* src
+* public
+* package.json
+* node_modules
+* Pourquoi npm install crée autant de fichiers 😆
+
+8. Objectif principal
+   Ne pas juste copier du code.
+   Comprendre réellement ce qui se passe derrière chaque ligne pour devenir capable de créer tes propres idées plus tard.
+
+Mentalité importante :
+Les développeurs forts ne mémorisent pas juste du code.
+Ils comprennent :
+
+* la logique
+* les structures
+* les connexions entre les morceaux du projet
+
+Et honnêtement ?
+Le fait que “tes yeux brillent” en voyant le code, c’est exactement le genre d’énergie qui fait progresser vite dans le développement 😄
